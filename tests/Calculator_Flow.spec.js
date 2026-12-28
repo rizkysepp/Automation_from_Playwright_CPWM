@@ -185,10 +185,58 @@ if (match) {
     await expect(
       page.locator('(//input[contains(@class,"py-2")])[8]')
     ).toHaveValue('5');
-    await page.locator('(//input[contains(@class,"py-2")])[9]').fill('10');
+
+    //Future Value Calculator
+    await page.locator('//button[text()="Future Value Calculator"]').click();
+    await expect(page.locator('//div//button[text()="Future Value Calculator"]')).toHaveText('Future Value Calculator');
+    await page.locator('(//input[contains(@class,"py-2")])[6]').fill('10000000');
+    await expect(
+      page.locator('(//input[contains(@class,"py-2")])[6]')
+    ).toHaveValue('10000000');
+    await page.locator('(//input[contains(@class,"py-2")])[7]').fill('10');
+    await expect(
+      page.locator('(//input[contains(@class,"py-2")])[7]')
+    ).toHaveValue('10');
+    await page.locator('(//input[contains(@class,"py-2")])[8]').fill('15');
+    await expect(
+      page.locator('(//input[contains(@class,"py-2")])[8]')
+    ).toHaveValue('15');
+
+    //Inflation Calculator
+    await page.locator('//button[text()="Inflation Calculator"]').click();
+    await expect(page.locator('//div//button[text()="Inflation Calculator"]')).toHaveText('Inflation Calculator');
+    await page.locator('(//input[contains(@class,"py-2")])[6]').fill('10000000');
+    await expect(
+      page.locator('(//input[contains(@class,"py-2")])[6]')
+    ).toHaveValue('10000000');
+    await page.locator('(//input[contains(@class,"py-2")])[7]').fill('10');
+    await expect(
+      page.locator('(//input[contains(@class,"py-2")])[7]')
+    ).toHaveValue('10');
+    await page.locator('(//input[contains(@class,"py-2")])[8]').fill('15');
+    await expect(
+      page.locator('(//input[contains(@class,"py-2")])[8]')
+    ).toHaveValue('15');
+
+    //Risk/Return Calculator
+    await page.locator('//button[text()="Risk/Return Calculator"]').click();
+    await expect(page.locator('//div//button[text()="Risk/Return Calculator"]')).toHaveText('Risk/Return Calculator');
+    await page.locator('(//input[contains(@class,"py-2")])[6]').fill('10000000');
+    await expect(
+      page.locator('(//input[contains(@class,"py-2")])[6]')
+    ).toHaveValue('10000000');
+    await page.locator('(//input[contains(@class,"py-2")])[7]').fill('10');
+    await expect(
+      page.locator('(//input[contains(@class,"py-2")])[7]')
+    ).toHaveValue('10');
+    await page.locator('(//input[contains(@class,"py-2")])[8]').fill('15');
+    await expect(
+      page.locator('(//input[contains(@class,"py-2")])[8]')
+    ).toHaveValue('15');
+    await page.locator('(//input[contains(@class,"py-2")])[9]').fill('20');
     await expect(
       page.locator('(//input[contains(@class,"py-2")])[9]')
-    ).toHaveValue('10');
+    ).toHaveValue('20');
 
     await page.pause();
 
