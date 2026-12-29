@@ -42,11 +42,13 @@ if (match) {
 }
     await page.getByText('Login').click();
     await expect(page).toHaveURL(/dashboard/);  
-    await page.locator('(//button[contains(@class, "w-full")])[1]').click();
-    /*
-    await page.locator('//span[text()="Gold Saving"]').click();
+    await page
+    .getByRole('button', { name: 'Products', exact: true })
+    .filter({ visible: true })
+    .click();
+    await page.getByText('Gold Saving').click();
     await expect(page.locator('h1')).toHaveText('Gold Saving Products');
-
+  
     //Antam Gold Saving
     await page.locator('//a[@href="/gold-detail/g1"]').click();
     await page.locator('(//button[contains(@class,"gap-2")])[3]').click();
@@ -54,7 +56,15 @@ if (match) {
     await page.locator('//select[contains(@class,"px-3")]').click();
     await page.locator('//select[contains(@class,"px-3")]').selectOption({label: 'Bank BCA'});
     await page.locator('//input[contains(@class,"w-4")]').check();
-*/
+    await page.getByText('Proceed to Payment').click();
+    const boxes = page.locator('input[id*="-otp-"]');
+    for (const [i, digit] of [...'123456'].entries()) {
+      await boxes.nth(i).fill(digit);
+    }
+    await page.getByRole('button', { name: 'Verify' }).click();
+    await expect(page.getByText('Transaction Successful!')).toBeVisible();
+
+
 
      
 
