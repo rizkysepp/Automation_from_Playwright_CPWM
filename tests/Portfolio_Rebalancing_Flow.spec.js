@@ -54,14 +54,9 @@ if (match) {
     await page.locator('(//button[contains(@class, "px-4")])[1]').click(); 
     await page.getByText('Apply Plan').click();
     await page.locator('(//button[contains(@class, "inline-flex")])[5]').click();
-
-    /*
-    await page.locator('(//button[contains(@class, "px-4")])[2]').click(); 
-    await page.locator('(//button[contains(@class, "px-4")])[3]').click(); 
-    await page.locator('(//button[contains(@class, "px-4")])[4]').click(); 
-    */
-
-
+    await page.locator('(//button[text()="View Details"])[1]').click();
+    await page.locator('(//button[contains(@class, "flex-col")])[1]').click();
+    await page.locator('(//input[contains(@class, "rounded-lg")])[2]').fill('1500000');
 
 
 
